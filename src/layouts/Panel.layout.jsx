@@ -1,16 +1,25 @@
 import React, {
-    useState, useEffect, useCallback
+    useState,
+    useEffect,
+    useCallback
 } from 'react';
 
 import {
-    CSidebar, CSidebarBrand,
-    CSidebarNav, CNavItem,
-    CHeader, CButton, CContainer, CBadge
+    CSidebarBrand,
+    CSidebarNav,
+    CNavItem,
+    CHeader,
+    CButton,
+    CContainer,
+    CBadge
 } from '@coreui/react';
 
 import {
-    NavLink, Link, Outlet,
-    useNavigate, useLocation
+    NavLink,
+    Link,
+    Outlet,
+    useNavigate,
+    useLocation
 } from 'react-router-dom';
 
 import { useAuth } from '../context/Auth.context.jsx';
@@ -62,16 +71,82 @@ export default function PanelLayout() {
     const nav = useNavigate();
     const location = useLocation();
 
-    const [open, O] = useState(false);
+    const [open, setOpen] = useState(false);
     const [count, setCount] = useState(0);
 
     const puedeNotificaciones = can('notificaciones');
+
+    // Abrir y cerrar menú
+
+    function cerrarMenu() {
+        setOpen(false);
+    }
+
+    // Cerrar menú cuando cambia la ruta
+
+    useEffect(() => {
+
+        setOpen(false);
+
+    }, [location.pathname]);
+
+    // Cerrar menú con Escape y bloquear
+    // desplazamiento del contenido en celulares
+
+    useEffect(() => {
+
+        if (!open) return;
+
+        const anterior = document.body.style.overflow;
+
+        const media = window.matchMedia(
+            '(max-width: 991.98px)'
+        );
+
+        if (media.matches) {
+            document.body.style.overflow = 'hidden';
+        }
+
+        function teclado(e) {
+
+            if (e.key === 'Escape') {
+                setOpen(false);
+            }
+        }
+
+        function pantalla(e) {
+
+            if (!e.matches) {
+                setOpen(false);
+            }
+        }
+
+        window.addEventListener('keydown', teclado);
+        media.addEventListener('change', pantalla);
+
+        return () => {
+
+            document.body.style.overflow = anterior;
+
+            window.removeEventListener(
+                'keydown',
+                teclado
+            );
+
+            media.removeEventListener(
+                'change',
+                pantalla
+            );
+        };
+
+    }, [open]);
 
     // Consultar notificaciones reales
 
     const cargarNotificaciones = useCallback(async () => {
 
         if (!puedeNotificaciones || !user?.id) {
+
             setCount(0);
             return;
         }
@@ -95,7 +170,7 @@ export default function PanelLayout() {
 
     }, [puedeNotificaciones, user?.id]);
 
-    // Actualizar al navegar y cada 30 segundos
+    // Actualización periódica de notificaciones
 
     useEffect(() => {
 
@@ -114,17 +189,39 @@ export default function PanelLayout() {
 
         <div className="panel-shell">
 
-            <CSidebar className={
-                `panel-sidebar ${open ? 'mobile-open' : ''}`
-            }>
+            {/* MENÚ LATERAL */}
+
+            <aside
+                id="panel-menu"
+                aria-label="Menú administrativo"
+                className={
+                    `sidebar panel-sidebar ${
+                        open ? 'mobile-open' : ''
+                    }`
+                }
+            >
 
                 <CSidebarBrand className="panel-brand">
 
-                    <Link to="/panel/dashboard">
+                    <Link
+                        to="/panel/dashboard"
+                        onClick={cerrarMenu}
+                    >
 
                         El Rincón <span>de la Ropa</span>
 
                     </Link>
+
+                    <button
+                        type="button"
+                        className="sidebar-close"
+                        aria-label="Cerrar menú"
+                        onClick={cerrarMenu}
+                    >
+
+                        ×
+
+                    </button>
 
                 </CSidebarBrand>
 
@@ -149,7 +246,7 @@ export default function PanelLayout() {
                                             <NavLink
                                                 className="nav-link"
                                                 to={`/panel/${key}`}
-                                                onClick={() => O(false)}
+                                                onClick={cerrarMenu}
                                             >
 
                                                 {label}
@@ -178,6 +275,8 @@ export default function PanelLayout() {
                         color="secondary"
                         onClick={async () => {
 
+                            cerrarMenu();
+
                             await exit();
 
                             nav('/personal/login');
@@ -191,17 +290,22 @@ export default function PanelLayout() {
 
                 </div>
 
-            </CSidebar>
+            </aside>
+
+            {/* FONDO OSCURO DEL MENÚ MÓVIL */}
 
             {open && (
 
                 <button
+                    type="button"
                     aria-label="Cerrar menú"
                     className="panel-overlay"
-                    onClick={() => O(false)}
+                    onClick={cerrarMenu}
                 />
 
             )}
+
+            {/* CONTENIDO PRINCIPAL */}
 
             <div className="panel-content">
 
@@ -211,7 +315,9 @@ export default function PanelLayout() {
                         type="button"
                         className="mobile-menu"
                         color="secondary"
-                        onClick={() => O(!open)}
+                        aria-expanded={open}
+                        aria-controls="panel-menu"
+                        onClick={() => setOpen(prev => !prev)}
                     >
 
                         ☰ Menú
@@ -259,7 +365,7 @@ export default function PanelLayout() {
                         key={location.pathname}
                     >
 
-                        <Outlet/>
+                        <Outlet />
 
                     </div>
 
