@@ -149,21 +149,68 @@ export default function FinalizarCompra() {
         }
     }
 
-    if (pedido) {
-        return (
-            <Alert variant="success">
-                <h1>¡Pedido recibido!</h1>
-                <p>{pedido.numero}</p>
-                <p>Total: {money(pedido.total)}</p>
-                <p>Estado: {pedido.estado}</p>
-                <p>Tu comprobante será verificado manualmente.</p>
+    
+if (pedido) {
 
-                <Button as={Link} to="/mis-pedidos">
-                    Mis pedidos
-                </Button>
-            </Alert>
-        );
-    }
+    const mensaje = [
+        'Hola, El Rincon de la Ropa.',
+        'Acabo de realizar el pago de mi pedido.',
+        `Pedido: ${pedido.numero || pedido.id}`,
+        `Total: ${money(pedido.total)}`,
+        'Mi comprobante ya fue cargado en la tienda.',
+        'Por favor, verifica mi pago. Gracias.'
+    ].join('\n');
+
+    const whatsappUrl =
+        `https://wa.me/59161160808?text=${encodeURIComponent(mensaje)}`;
+
+    return (
+        <Alert variant="success">
+
+            <h1>¡Pedido recibido!</h1>
+
+            <h4>Pedido: {pedido.numero}</h4>
+
+            <h4>Total: {money(pedido.total)}</h4>
+
+            <p>
+                Estado: {pedido.estado}
+            </p>
+
+            <p>
+                Tu comprobante fue guardado correctamente.
+                Ahora puedes avisarnos por WhatsApp.
+            </p>
+
+            <Button
+                as="a"
+                href={whatsappUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                variant="success"
+                className="w-100 mb-2"
+            >
+                Enviar aviso por WhatsApp
+            </Button>
+
+            <p className="small text-muted">
+                Si deseas enviar también la imagen del
+                comprobante por WhatsApp, adjúntala
+                manualmente en la conversación.
+            </p>
+
+            <Button
+                as={Link}
+                to="/mis-pedidos"
+                variant="outline-secondary"
+            >
+                Mis pedidos
+            </Button>
+
+        </Alert>
+    );
+}
+
 
     if (user?.rol !== 'cliente') {
         return (
@@ -217,11 +264,7 @@ export default function FinalizarCompra() {
                 <Alert variant="danger">{message}</Alert>
             )}
 
-            {!config.qr && (
-                <Alert variant="warning">
-                    Compra de prueba. No realices transferencias reales.
-                </Alert>
-            )}
+           
 
             <Form onSubmit={guardar}>
                 <fieldset disabled={busy}>
@@ -368,9 +411,9 @@ export default function FinalizarCompra() {
                                 <Card.Body>
 
                                     <PagoQR
-                                        total={total}
-                                        qr={config.qr}
-                                    />
+    total={total}
+    qr="/qr-pago.jpeg"
+/>
 
                                     <Form.Label className="mt-3">
                                         Referencia de la transferencia
