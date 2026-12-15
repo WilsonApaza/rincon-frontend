@@ -130,8 +130,7 @@ export default function Pagos() {
             </div>
 
             <CAlert color="warning">
-                La verificación es manual. El sistema no consulta
-                automáticamente ninguna entidad bancaria.
+                La verificación es manual. 
             </CAlert>
 
             {message && <CAlert>{message}</CAlert>}

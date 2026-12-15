@@ -101,10 +101,7 @@ export default function Roles() {
 
             <h1>Roles y permisos</h1>
 
-            <CAlert color="info">
-                Los permisos se encuentran definidos en NestJS.
-                Esta pantalla permite consultar su configuración.
-            </CAlert>
+            
 
             {error && (
 

@@ -224,56 +224,7 @@ export default function Configuracion() {
                         </CCardBody>
                     </CCard>
 
-                    <CCard className="mb-3">
-                        <CCardBody>
-
-                            <h3>Pago QR bancario</h3>
-
-                            {form.qr ? (
-
-                                <>
-                                    <CAlert color="success">
-                                        QR bancario configurado.
-                                    </CAlert>
-
-                                    <img
-                                        src={form.qr}
-                                        alt="QR bancario"
-                                        className="img-fluid rounded border"
-                                        style={{
-                                            maxWidth: '220px'
-                                        }}
-                                    />
-
-                                </>
-
-                            ) : (
-
-                                <CAlert color="warning">
-                                    QR bancario no configurado.
-                                    No realices pagos reales.
-                                </CAlert>
-
-                            )}
-
-                            <p className="mt-3">
-
-                                La imagen se configura mediante
-                                QR_IMAGE_URL en el backend.
-
-                            </p>
-
-                            <p>
-                                Verificación bancaria manual
-                                por el administrador.
-                            </p>
-
-                            <small className="text-muted">
-                                Integración de WhatsApp pendiente.
-                            </small>
-
-                        </CCardBody>
-                    </CCard>
+                    
 
                 </>
 
