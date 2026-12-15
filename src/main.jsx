@@ -1,0 +1,12 @@
+import React from 'react';
+import { createRoot } from 'react-dom/client';
+import 'bootstrap/dist/css/bootstrap.min.css';
+import '@coreui/coreui/dist/css/coreui.min.css';
+import './styles/Global.css';
+import './styles/Tienda.css';
+import './styles/Panel.css';
+import './styles/Experiencia.css';
+import { applyTheme } from './config/Tema.config.js';
+import App from './App.jsx';
+applyTheme();
+createRoot(document.getElementById('root')).render(<App />);

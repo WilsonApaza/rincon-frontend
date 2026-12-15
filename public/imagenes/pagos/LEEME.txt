@@ -1,0 +1,1 @@
+Coloca aquí la imagen real qr-bancario.png. No se incluye ningún QR de cobro. No habilitar pagos reales en este frontend de demostración.

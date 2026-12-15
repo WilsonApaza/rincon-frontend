@@ -1,0 +1,3 @@
+import React from 'react';
+import { CTable, CTableHead, CTableRow, CTableHeaderCell, CTableBody, CTableDataCell } from '@coreui/react';
+export default function Table({ columns, rows }) { return <CTable responsive hover align="middle"><CTableHead><CTableRow>{columns.map(c => <CTableHeaderCell key={c.key}>{c.label}</CTableHeaderCell>)}</CTableRow></CTableHead><CTableBody>{rows.length === 0 ? <CTableRow><CTableDataCell colSpan={columns.length}>No hay registros.</CTableDataCell></CTableRow> : rows.map((row, i) => <CTableRow key={row.id || i}>{columns.map(c => <CTableDataCell key={c.key}>{c.render ? c.render(row) : String(row[c.key] ?? '—')}</CTableDataCell>)}</CTableRow>)}</CTableBody></CTable>; }
