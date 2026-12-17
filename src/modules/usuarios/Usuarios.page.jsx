@@ -118,8 +118,16 @@ export default function Usuarios() {
                 .trim()
                 .toLowerCase();
 
-            if (!form.nombre.trim() || !correo) {
+            if (!/^[A-Za-zÁÉÍÓÚÜÑáéíóúüñ]+(?: [A-Za-zÁÉÍÓÚÜÑáéíóúüñ]+)*$/.test(form.nombre.trim())) {
+                throw Error('El nombre solo puede contener letras y espacios.');
+            }
+
+            if (!correo) {
                 throw Error('Completa los datos.');
+            }
+
+            if (form.telefono && !/^\d{8,15}$/.test(form.telefono)) {
+                throw Error('El teléfono debe contener entre 8 y 15 dígitos.');
             }
 
             if (usuarios.some(u =>
@@ -318,7 +326,7 @@ export default function Usuarios() {
                                         disabled={busy}
                                         value={form.nombre}
                                         onChange={e =>
-                                            set('nombre', e.target.value)
+                                            set('nombre', e.target.value.replace(/[0-9]/g, ''))
                                         }
                                     />
 
@@ -335,7 +343,7 @@ export default function Usuarios() {
                                         disabled={busy}
                                         value={form.correo}
                                         onChange={e =>
-                                            set('correo', e.target.value)
+                                            set('correo', e.target.value.replace(/\s/g, ''))
                                         }
                                     />
 
@@ -349,11 +357,14 @@ export default function Usuarios() {
 
                                     <CFormInput
                                         type="tel"
-                                        maxLength={30}
+                                        inputMode="numeric"
+                                        pattern="[0-9]{8,15}"
+                                        minLength={8}
+                                        maxLength={15}
                                         disabled={busy}
                                         value={form.telefono}
                                         onChange={e =>
-                                            set('telefono', e.target.value)
+                                            set('telefono', e.target.value.replace(/\D/g, '').slice(0, 15))
                                         }
                                     />
 

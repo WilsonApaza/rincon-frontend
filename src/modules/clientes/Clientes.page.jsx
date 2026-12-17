@@ -20,6 +20,7 @@ export default function Clientes() {
             label: 'Nombre',
             type: 'text',
             required: true,
+            lettersOnly: true,
             maxLength: 150
         },
         {
@@ -27,6 +28,7 @@ export default function Clientes() {
             label: 'Teléfono',
             type: 'tel',
             required: false,
+            numbersOnly: true,
             maxLength: 30
         },
         {

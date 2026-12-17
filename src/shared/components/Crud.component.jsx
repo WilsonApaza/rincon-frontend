@@ -140,6 +140,16 @@ export default function Crud({
                     throw Error(f.label + ' supera el límite.');
                 }
 
+                if (f.lettersOnly && typeof valor === 'string' &&
+                    !/^[A-Za-zÁÉÍÓÚÜÑáéíóúüñ]+(?: [A-Za-zÁÉÍÓÚÜÑáéíóúüñ]+)*$/.test(valor)) {
+                    throw Error(f.label + ' solo puede contener letras y espacios.');
+                }
+
+                if (f.numbersOnly && typeof valor === 'string' && valor !== '' &&
+                    !/^\d+$/.test(valor)) {
+                    throw Error(f.label + ' solo puede contener números.');
+                }
+
                 datos[f.key] = valor;
             }
 
@@ -373,7 +383,11 @@ export default function Crud({
                                                 value={form[f.key] ?? ''}
                                                 onChange={e => setForm({
                                                     ...form,
-                                                    [f.key]: e.target.value
+                                                    [f.key]: f.lettersOnly
+                                                        ? e.target.value.replace(/[0-9]/g, '')
+                                                        : f.numbersOnly
+                                                            ? e.target.value.replace(/\D/g, '')
+                                                            : e.target.value
                                                 })}
                                             />
 
