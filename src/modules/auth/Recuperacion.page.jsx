@@ -5,7 +5,7 @@ import { recoverApi, resetApi, errorMessage } from './AuthApi.service.js';
 import { strength } from '../../shared/utils/Formato.js';
 export default function Recuperacion() {
     const [email, E] = useState(''), [demo, D] = useState(false), [code, C] = useState(''), [password, P] = useState(''), [message, M] = useState(''), [done, S] = useState(false);
-    return <Card className="auth-card"><Card.Body><h1>Recuperar contraseña</h1><Alert variant="warning">Si el backend usa MAIL_MODE=console, consulta el código en la terminal de NestJS. Si usa Brevo, revisa tu correo.</Alert>{message && <Alert>{message}</Alert>}<Form onSubmit={async (e) => {
+    return <Card className="auth-card"><Card.Body><h1>Recuperar contraseña</h1>{message && <Alert>{message}</Alert>}<Form onSubmit={async (e) => {
             e.preventDefault();
             try {
                 if (!demo) {
